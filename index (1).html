@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SportCal أداة تعليمية تقدّر بشكل تقريبي الطاقة المستخدمة أثناء الأنشطة الرياضية.">
+  <meta name="theme-color" content="#08172d">
+  <title>SportCal | تقدير الطاقة أثناء الرياضة</title>
+  <style>
+    :root{--navy:#08172d;--blue:#122846;--red:#e50927;--ink:#102039;--muted:#64748b;--bg:#f3f6fc;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .brand{font-size:28px;font-weight:900;letter-spacing:.2px}.brand span{color:var(--red)}nav a{color:#eaf0fa;text-decoration:none;margin-inline:10px;font-size:14px}
+    .hero{text-align:center;padding:48px 18px 40px;background:linear-gradient(135deg,#08172d,#17385e);color:#fff}
+    .hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 12px}.hero h1 span{color:#ff2947}.hero p{margin:0;color:#dbe7f8;font-size:17px}
+    main{max-width:1050px;margin:-20px auto 40px;padding:0 16px;display:grid;grid-template-columns:1.4fr .8fr;gap:18px}
+    .card{background:white;border:1px solid #dce4f2;border-radius:18px;box-shadow:0 8px 24px #12284612;overflow:hidden}
+    .card h2{margin:0;background:var(--navy);color:white;padding:17px 20px;font-size:20px}
+    .content{padding:22px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    label{display:block;font-weight:bold;margin-bottom:8px}
+    input,select{width:100%;border:1px solid #d6dfed;border-radius:10px;padding:13px;font-size:16px;background:#fff;color:var(--ink)}
+    button{width:100%;margin-top:20px;border:0;border-radius:12px;background:var(--red);color:#fff;padding:15px;font-size:18px;font-weight:bold;cursor:pointer}
+    button:hover{background:#c90720}
+    .result{margin-top:18px;padding:18px;border-radius:14px;background:#fff0f3;border:1px solid #ffc4cf;text-align:center}
+    .result .big{font-size:28px;font-weight:900;color:#cf0925;margin-top:8px}
+    .hint{font-size:13px;color:var(--muted);line-height:1.8}
+    .list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .sport{padding:14px 8px;text-align:center;background:#f0f4fc;border-radius:12px;font-weight:bold}
+    .sport b{display:block;font-size:25px;margin-bottom:6px}
+    .info p{line-height:1.9;margin:8px 0}
+    footer{text-align:center;background:var(--navy);color:#eaf0fa;padding:22px}
+    footer span{color:#ff2947}
+    @media(max-width:760px){main{grid-template-columns:1fr;margin-top:16px}.fields{grid-template-columns:1fr}.hero{padding:36px 16px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">Sport<span>Cal</span></div>
+  <nav><a href="#calc">الحاسبة</a><a href="#info">معلومات</a><a href="#sports">الأنشطة</a></nav>
+</header>
+<section class="hero">
+  <h1>تقدير الطاقة <span>أثناء الرياضة</span></h1>
+  <p>استكشف كيف تختلف الطاقة المستخدمة حسب نوع النشاط ومدّته وشدّته.</p>
+</section>
+<main>
+  <section class="card" id="calc">
+    <h2>🧮 أدخل تفاصيل النشاط</h2>
+    <div class="content">
+      <div class="fields">
+        <div><label for="activity">نوع النشاط</label>
+          <select id="activity">
+            <option value="4">المشي</option><option value="7">الجري الخفيف</option>
+            <option value="6">كرة القدم</option><option value="5">ركوب الدراجة</option>
+            <option value="6">السباحة</option><option value="5">كرة السلة</option>
+            <option value="3.5">تمارين خفيفة</option><option value="6">الرقص الرياضي</option>
+          </select>
+        </div>
+        <div><label for="duration">مدة النشاط (دقيقة)</label><input id="duration" type="number" min="1" max="240" value="30"></div>
+        <div><label for="intensity">شدّة النشاط</label>
+          <select id="intensity"><option value="0.75">خفيفة</option><option value="1" selected>متوسطة</option><option value="1.25">مرتفعة</option></select>
+        </div>
+        <div><label for="weight">وزن تقريبي (كغ) — اختياري</label><input id="weight" type="number" min="25" max="200" placeholder="اتركه فارغاً إن شئت"></div>
+      </div>
+      <button id="calculate">قدّر الطاقة المستخدمة</button>
+      <div class="result" aria-live="polite">
+        <div>التقدير التقريبي للنشاط</div>
+        <div class="big" id="output">—</div>
+        <div class="hint" id="details">أدخل مدة النشاط واضغط على الزر.</div>
+      </div>
+      <p class="hint">هذه أداة تعليمية تعطي تقديراً واسعاً وليس قياساً دقيقاً. لا تستخدم الرقم لتحديد الطعام أو لتقليل الأكل. احتياجات الجسم تختلف، وخاصة أثناء النمو.</p>
+    </div>
+  </section>
+  <aside style="display:grid;gap:18px">
+    <section class="card info" id="info">
+      <h2>💡 معلومات مهمة</h2><div class="content">
+        <p>• التقدير يتغيّر حسب الشدّة والراحة وطبيعة النشاط.</p>
+        <p>• اشرب الماء وخذ فترات راحة عند الحاجة.</p>
+        <p>• الهدف من الرياضة هو الحركة والمتعة والصحة العامة.</p>
+      </div>
+    </section>
+    <section class="card" id="sports">
+      <h2>🏅 أنشطة متنوعة</h2><div class="content list">
+        <div class="sport"><b>🏃</b>الجري</div><div class="sport"><b>⚽</b>كرة القدم</div>
+        <div class="sport"><b>🚴</b>الدراجة</div><div class="sport"><b>🏊</b>السباحة</div>
+        <div class="sport"><b>🏀</b>كرة السلة</div><div class="sport"><b>🚶</b>المشي</div>
+      </div>
+    </section>
+  </aside>
+</main>
+<footer>Sport<span>Cal</span> — صحتك في نشاطك ❤️</footer>
+<script>
+  const activity=document.getElementById('activity'),duration=document.getElementById('duration'),intensity=document.getElementById('intensity'),weight=document.getElementById('weight');
+  document.getElementById('calculate').addEventListener('click',()=>{
+    const mins=Number(duration.value),kg=Number(weight.value);
+    if(!Number.isFinite(mins)||mins<1||mins>240){document.getElementById('output').textContent='تحقّق من المدّة';document.getElementById('details').textContent='أدخل مدة بين 1 و240 دقيقة.';return}
+    // Broad educational estimate using an activity MET range, not a diet target.
+    const base=Number(activity.value), factor=Number(intensity.value);
+    const estimate=kg>=25&&kg<=200 ? (base*factor*3.5*kg/200)*mins : (base*factor*mins*2.5);
+    const low=Math.max(0,Math.round(estimate*.75)),high=Math.round(estimate*1.25);
+    document.getElementById('output').textContent=`حوالي ${low}–${high} سعرة`;
+    document.getElementById('details').textContent='نطاق تقريبي واسع للنشاط المختار؛ النتائج الفعلية قد تختلف.';
+  });
+</script>
+</body>
+</html>
